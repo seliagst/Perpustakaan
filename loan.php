@@ -2,7 +2,6 @@
 session_start();
 include 'mahasiswa/db.php';
 
-// Proteksi halaman member
 if (!isset($_SESSION['username']) || $_SESSION['role'] != 'member') {
     header("Location: loginpengguna.php"); 
     exit();
@@ -16,7 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $loan_date = date('Y-m-d'); 
     $return_date = date('Y-m-d', strtotime('+7 days')); 
 
-    // Menggunakan Prepared Statement untuk keamanan
     $stmt_insert = $conn->prepare("INSERT INTO loans (user_id, book_id, loan_date, return_date) VALUES (?, ?, ?, ?)");
     $stmt_insert->bind_param("iiss", $user_id, $book_id, $loan_date, $return_date);
 
@@ -27,10 +25,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-// Ambil daftar buku untuk dropdown
 $result_books = $conn->query("SELECT id, title FROM books");
 
-// Ambil riwayat peminjaman user ini
 $sql_loans = "SELECT b.title, l.loan_date, l.return_date 
               FROM loans l 
               JOIN books b ON l.book_id = b.id 

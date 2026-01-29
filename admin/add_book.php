@@ -5,7 +5,6 @@ include '../mahasiswa/db.php';
 $successMessage = "";
 $errorMessage = "";
 
-// Ambil semua data rak untuk ditampilkan di dropdown
 $shelves_query = $conn->query("SELECT * FROM shelves ORDER BY id_shelf ASC");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -14,7 +13,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $published_year = $_POST['published_year'];
     $shelf_id = $_POST['shelf_id'];
     
-    // --- Logika Unggah Gambar ---
     $gambar_nama = $_FILES['cover']['name'];
     $gambar_tmp  = $_FILES['cover']['tmp_name'];
     $direktori   = "../asset/"; 
@@ -22,11 +20,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $gambar_baru = date('dmYHis') . "_" . $gambar_nama;
     $target_file = $direktori . $gambar_baru;
 
-    // 1. Validasi Input Angka
     if (!is_numeric($published_year)) {
         $errorMessage = "Tahun Terbit harus berupa angka.";
     } else {
-        // 2. Cek apakah ID Rak benar-benar ada di database (Double Check)
         $query_check = $conn->prepare("SELECT id_shelf FROM shelves WHERE id_shelf = ?");
         $query_check->bind_param("i", $shelf_id);
         $query_check->execute();
@@ -35,7 +31,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($res_check->num_rows == 0) {
             $errorMessage = "ID Rak tidak valid atau tidak ditemukan.";
         } else {
-            // 3. Proses Unggah dan Simpan
             if (move_uploaded_file($gambar_tmp, $target_file)) {
                 $stmt = $conn->prepare("INSERT INTO books (title, author, published_year, shelf_id, cover) VALUES (?, ?, ?, ?, ?)");
                 $stmt->bind_param("ssiis", $title, $author, $published_year, $shelf_id, $gambar_baru);

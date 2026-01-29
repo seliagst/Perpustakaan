@@ -1,6 +1,5 @@
 <?php
 session_start();
-// Proteksi Admin
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     header("Location: ../index.php");
     exit();
@@ -8,7 +7,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 
 include '../mahasiswa/db.php'; 
 
-// Query Data - Menggunakan ORDER BY agar data terbaru muncul di atas
 $result_users = $conn->query("SELECT * FROM users ORDER BY id DESC");
 $result_books = $conn->query("SELECT * FROM books ORDER BY id DESC");
 ?>

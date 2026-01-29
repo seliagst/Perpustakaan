@@ -1,7 +1,6 @@
 <?php
 include 'mahasiswa/db.php';
 
-// Ambil data buku termasuk kolom cover
 $sql = "SELECT * FROM books";
 $result = $conn->query($sql);
 
@@ -17,7 +16,6 @@ $result = $conn->query($sql);
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #fcfbf9; }
         .book-card:hover img { transform: scale(1.05); }
-        /* Style untuk modal zoom */
         #imageModal { transition: opacity 0.3s ease; }
         #imageModal.hidden { display: none; opacity: 0; }
         #imageModal.flex { display: flex; opacity: 1; }
@@ -99,7 +97,6 @@ $result = $conn->query($sql);
             modalImg.src = imgSrc;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            // Prevent scrolling when modal is open
             document.body.style.overflow = 'hidden';
         }
 
@@ -107,11 +104,9 @@ $result = $conn->query($sql);
             const modal = document.getElementById('imageModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            // Re-enable scrolling
             document.body.style.overflow = 'auto';
         }
 
-        // Tutup modal jika menekan tombol Escape
         document.addEventListener('keydown', function(e) {
             if (e.key === "Escape") closeModal();
         });

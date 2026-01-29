@@ -9,7 +9,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password']; 
     
-    // Gunakan Prepared Statement untuk keamanan
     $stmt = $conn->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, 'member')");
     $stmt->bind_param("ss", $username, $password);
     

@@ -2,7 +2,6 @@
 session_start();
 include '../mahasiswa/db.php';
 
-// Proteksi Admin
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     header("Location: ../index.php");
     exit();
@@ -12,10 +11,8 @@ $id = $_GET['id'];
 $successMessage = ""; 
 $errorMessage = ""; 
 
-// 1. Ambil semua daftar rak untuk dropdown
 $shelves_query = $conn->query("SELECT * FROM shelves ORDER BY id_shelf ASC");
 
-// 2. Ambil data buku lama
 $query = "SELECT * FROM books WHERE id = ?";
 $stmt = $conn->prepare($query);
 $stmt->bind_param('i', $id);
@@ -28,8 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $published_year = $_POST['published_year'];
     $author = $_POST['author'];
     $shelf_id = $_POST['shelf_id']; 
-    
-    // Logika Ganti Gambar
+
     $gambar_nama = $_FILES['cover']['name'];
     $gambar_tmp  = $_FILES['cover']['tmp_name'];
     
@@ -48,14 +44,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!is_numeric($published_year) || $published_year < 1900 || $published_year > 2099) {
         $errorMessage = "Masukkan tahun yang valid (1900 - 2099).";
     } else {
-        // UPDATE query
         $query = "UPDATE books SET title = ?, published_year = ?, author = ?, cover = ?, shelf_id = ? WHERE id = ?";
         $stmt = $conn->prepare($query);
         $stmt->bind_param('sissii', $title, $published_year, $author, $gambar_baru, $shelf_id, $id);
         
         if ($stmt->execute()) {
             $successMessage = "Informasi buku dan rak berhasil diperbarui!";
-            // Refresh data untuk tampilan terbaru
             $book['title'] = $title;
             $book['author'] = $author;
             $book['published_year'] = $published_year;
@@ -136,7 +130,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <select name="shelf_id" required 
                                 class="w-full px-5 py-3 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400 transition bg-white cursor-pointer appearance-none">
                                 <?php 
-                                // Reset pointer result set rak
                                 $shelves_query->data_seek(0);
                                 while($shelf = $shelves_query->fetch_assoc()): 
                                     $selected = ($shelf['id_shelf'] == $book['shelf_id']) ? "selected" : "";

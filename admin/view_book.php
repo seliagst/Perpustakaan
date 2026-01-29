@@ -2,7 +2,6 @@
 session_start();
 include '../mahasiswa/db.php';
 
-// Proteksi Admin
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     header("Location: ../index.php");
     exit();
@@ -16,7 +15,6 @@ $stmt->execute();
 $result = $stmt->get_result();
 $book = $result->fetch_assoc();
 
-// Jika buku tidak ditemukan
 if (!$book) {
     echo "Buku tidak ditemukan.";
     exit();

@@ -2,7 +2,6 @@
 session_start();
 include '../mahasiswa/db.php';
 
-// Proteksi Admin
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     header("Location: ../index.php");
     exit();
@@ -10,14 +9,12 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 
 $id = $_GET['id'];
 
-// 1. Ambil Data Profil Pengguna
 $query_user = "SELECT * FROM users WHERE id = ?";
 $stmt_user = $conn->prepare($query_user);
 $stmt_user->bind_param('i', $id);
 $stmt_user->execute();
 $user = $stmt_user->get_result()->fetch_assoc();
 
-// 2. Ambil Daftar Buku yang Sedang Dipinjam
 $query_loans = "SELECT l.id AS loan_id, b.title, l.loan_date, l.return_date 
                 FROM loans l 
                 JOIN books b ON l.book_id = b.id 

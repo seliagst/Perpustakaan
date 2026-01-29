@@ -2,7 +2,6 @@
 session_start();
 include '../mahasiswa/db.php';
 
-// Proteksi Admin
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     header("Location: ../index.php");
     exit();
@@ -12,7 +11,6 @@ $id = $_GET['id'];
 $successMessage = ""; 
 $errorMessage = ""; 
 
-// Ambil data pengguna lama
 $query = "SELECT * FROM users WHERE id = ?";
 $stmt = $conn->prepare($query);
 $stmt->bind_param('i', $id);
@@ -31,7 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     if ($stmt->execute()) {
         $successMessage = "Data pengguna berhasil diperbarui!";
-        // Refresh data terbaru di form
         $user['username'] = $username;
         $user['password'] = $password;
         $user['role'] = $role;

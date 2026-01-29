@@ -9,7 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
     $password = $_POST['password']; 
 
-    // Menggunakan Prepared Statement untuk keamanan
     $query = "SELECT * FROM users WHERE username = ? AND password = ?";
     $stmt = $conn->prepare($query);
     $stmt->bind_param("ss", $username, $password);
@@ -22,7 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['role'] = $user['role'];
         $_SESSION['user_id'] = $user['id']; 
 
-        // Redirect berdasarkan role
         if ($user['role'] === 'member') {
             header("Location: books.php");
             exit();
